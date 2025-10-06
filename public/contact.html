@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Goshala</title>
+  <link rel="stylesheet" href="style.css"> <!-- Common site styles -->
+  <link rel="stylesheet" href="style-contact.css"> <!-- Contact page styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div id="site-header"></div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you. Reach out for donations, volunteering, or any queries.</p>
+
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>📍 Address</h3>
+        <p>Shree Goshala, Near Temple Road, Your City, State, India</p>
+
+        <!-- Google Map -->
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.084773367044!2d85.3240!3d27.7172!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb190b4d8b1f1f%3A0xabcdef1234567890!2sTemple!5e0!3m2!1sen!2sin!4v1616780762974!5m2!1sen!2sin"
+            width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+
+        <h3>📞 Phone</h3>
+        <p>+91 98765 43210</p>
+
+        <h3>📧 Email</h3>
+        <p>support@goshala.org</p>
+      </div>
+
+      <!-- Contact Form -->
+      <form class="contact-form" id="contactForm">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+        <p id="successMsg">✅ Your message has been sent!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div>
+      <h3>About Goshala</h3>
+      <p>
+        Shree Ram Narayan Goshala is dedicated to the welfare and protection of cows,
+        preserving Indian culture and values.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html" class="protected">Donate</a></li>
+        <li><a href="Gallery.html" class="protected">Gallery</a></li>
+        <li><a href="complaint.html" class="protected">Complaint</a></li>
+        <li><a href="events.html" class="protected">Events</a></li>
+        <li><a href="contact.html" class="protected">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3>Contact Us</h3>
+      <p>📍 Village MALPURA, District TONK</p>
+      <p>📞 +91 8003296944</p>
+      <p>✉️ HEMANTVIJAY82@GMAIL.COM</p>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shree Ram Narayan Goshala | All Rights Reserved</p>
+  </div>
+</footer>
+
+  <script src="header.js"></script>
+  <script>
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      successMsg.style.display = "block";
+      successMsg.classList.add("show");
+
+      // reset form
+      form.reset();
+
+      // hide after 3 sec
+      setTimeout(() => {
+        successMsg.classList.remove("show");
+        successMsg.style.display = "none";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

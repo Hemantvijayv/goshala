@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donations Dashboard - Shree Goshala</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #3f51b5;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .type-money { color: green; font-weight: bold; }
+    .type-food { color: orange; font-weight: bold; }
+    .type-adoption { color: brown; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📊 Donations Dashboard</h1>
+  
+  <table id="donationsTable">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Amount / Food / Goshala</th>
+        <th>Method / Quantity</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="6">Loading...</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    async function loadDonations() {
+      try {
+        const res = await fetch("http://localhost:5000/api/donations");
+        const donations = await res.json();
+
+        const tableBody = document.querySelector("#donationsTable tbody");
+        tableBody.innerHTML = ""; // clear old rows
+
+        if(donations.length === 0) {
+          tableBody.innerHTML = "<tr><td colspan='6'>No donations yet.</td></tr>";
+          return;
+        }
+
+        donations.forEach(donation => {
+          let row = document.createElement("tr");
+
+          // Donation type
+          let typeCell = document.createElement("td");
+          typeCell.textContent = donation.type;
+          typeCell.classList.add(`type-${donation.type}`);
+          row.appendChild(typeCell);
+
+          // Name
+          let nameCell = document.createElement("td");
+          nameCell.textContent = donation.name || "-";
+          row.appendChild(nameCell);
+
+          // Address
+          let addrCell = document.createElement("td");
+          addrCell.textContent = donation.address || "-";
+          row.appendChild(addrCell);
+
+          // Amount / Food / Goshala
+          let mainCell = document.createElement("td");
+          if(donation.type === "money") mainCell.textContent = `₹${donation.amount}`;
+          else if(donation.type === "food") mainCell.textContent = donation.typeOfFood;
+          else if(donation.type === "adoption") mainCell.textContent = donation.goshala;
+          row.appendChild(mainCell);
+
+          // Method / Quantity
+          let detailCell = document.createElement("td");
+          if(donation.type === "money") detailCell.textContent = donation.method;
+          else if(donation.type === "food") detailCell.textContent = donation.quantity;
+          else detailCell.textContent = "-";
+          row.appendChild(detailCell);
+
+          // Date
+          let dateCell = document.createElement("td");
+          let date = new Date(donation.createdAt);
+          dateCell.textContent = date.toLocaleString();
+          row.appendChild(dateCell);
+
+          tableBody.appendChild(row);
+        });
+      } catch(err) {
+        console.error(err);
+        document.querySelector("#donationsTable tbody").innerHTML =
+          "<tr><td colspan='6'>❌ Failed to load donations.</td></tr>";
+      }
+    }
+
+    loadDonations();
+  </script>
+</body>
+</html>

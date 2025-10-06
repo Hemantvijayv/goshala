@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Shree Goshala</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .toggle-link {
+      display: block;
+      margin-top: 10px;
+      color: blue;
+      cursor: pointer;
+      text-align: center;
+    }
+    .google-btn {
+      margin-top: 10px;
+      background-color: #db4437;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="login-container">
+    <div class="login-box" id="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Enter Username" required />
+      <input type="password" id="password" placeholder="Enter Password" required />
+      <select id="role">
+        <option value="people">Login as People</option>
+        <option value="admin">Login as Admin</option>
+      </select>
+      <button onclick="login()">Login</button>
+      <button class="google-btn" onclick="loginWithGoogle()">Sign in with Google</button>
+      <span class="toggle-link" onclick="showSignup()">Don't have an account? Sign up</span>
+    </div>
+
+    <div class="login-box" id="signup-box" style="display:none">
+      <h2>Sign Up</h2>
+      <input type="text" id="new-username" placeholder="Choose Username" required />
+      <input type="password" id="new-password" placeholder="Choose Password" required />
+      <select id="new-role">
+        <option value="people">Register as People</option>
+        <option value="admin">Register as Admin</option>
+      </select>
+      <button onclick="signup()">Sign Up</button>
+      <span class="toggle-link" onclick="showLogin()">Already have an account? Login</span>
+    </div>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("login-box").style.display = "none";
+      document.getElementById("signup-box").style.display = "block";
+    }
+    function showLogin() {
+      document.getElementById("signup-box").style.display = "none";
+      document.getElementById("login-box").style.display = "block";
+    }
+
+    // ---------------- Login ----------------
+    async function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const role = document.getElementById("role").value;
+
+      if (!username || !password) return alert("Please fill all fields!");
+
+      try {
+        const res = await fetch("http://localhost:5000/auth/login", { // ✅ updated port & route
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include", // important for session cookies
+          body: JSON.stringify({ username, password, role })
+        });
+
+        const data = await res.json();
+        if (!res.ok) return alert(data.message);
+
+        doLogin(data.role, username);
+
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again later.");
+      }
+    }
+
+    // ---------------- Signup ----------------
+    async function signup() {
+      const username = document.getElementById("new-username").value.trim();
+      const password = document.getElementById("new-password").value.trim();
+      const role = document.getElementById("new-role").value;
+
+      if (!username || !password) return alert("Please fill all fields!");
+
+      try {
+        const res = await fetch("http://localhost:5000/auth/register", { // ✅ updated port & route
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password, role })
+        });
+
+        const data = await res.json();
+        if (!res.ok) return alert(data.message);
+
+        alert("Account created! Please log in.");
+        showLogin();
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again later.");
+      }
+    }
+
+    // ---------------- Google Login ----------------
+    function loginWithGoogle() {
+      window.location.href = "http://localhost:5000/auth/google"; // ✅ updated port
+    }
+
+    // ---------------- Save Session in LocalStorage ----------------
+    function doLogin(role, name) {
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("role", role);
+      localStorage.setItem("name", name);
+      const redirect = localStorage.getItem("postLoginRedirect") || "index.html";
+      localStorage.removeItem("postLoginRedirect");
+      location.href = redirect;
+    }
+  </script>
+
+  <script src="header.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cow Complaint - Goshala</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .error-box { color: red; font-weight: bold; }
+    .success-box { color: green; font-weight: bold; }
+    .loader { border: 4px solid #f3f3f3; border-radius: 50%; border-top: 4px solid #3498db; width: 25px; height: 25px; animation: spin 1s linear infinite; margin: 10px auto; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="complaint-section">
+    <div class="complaint-box">
+      <h2>🐄 Register a Complaint</h2>
+      <p>If you see a cow that is sick, injured, or needs help, please let us know.</p>
+
+      <form id="complaintForm" enctype="multipart/form-data">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+        <label for="location">Location of Cow</label>
+        <input type="text" id="location" name="location" placeholder="Enter location" required>
+
+        <label for="description">Complaint Details</label>
+        <textarea id="description" name="description" placeholder="Describe the issue (sick, accident, etc.)" required></textarea>
+
+        <label for="photo">Upload Photo (optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+
+        <img id="photoPreview" style="display:none; margin-top:10px; border-radius:8px; max-height:200px;">
+
+        <button type="submit">🚀 Submit Complaint</button>
+      </form>
+
+      <div class="loader" id="loader" style="display:none;"></div>
+      <p id="responseMsg"></p>
+    </div>
+  </section>
+
+  <script src="header.js"></script>
+  <<script>
+  const complaintForm = document.getElementById("complaintForm");
+  const responseMsg = document.getElementById("responseMsg");
+  const loader = document.getElementById("loader");
+  const photoInput = document.getElementById("photo");
+  const photoPreview = document.getElementById("photoPreview");
+
+  const allowedFileTypes = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
+
+  // Live photo preview
+  photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file && allowedFileTypes.includes(file.type)) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        photoPreview.src = e.target.result;
+        photoPreview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    } else {
+      photoPreview.style.display = "none";
+    }
+  });
+
+  // Form submission
+  complaintForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    responseMsg.textContent = "";
+    responseMsg.className = "";
+    loader.style.display = "block";
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const photo = photoInput.files[0];
+
+    // Validation
+    if (!name || !phone || !location || !description) {
+      responseMsg.textContent = "❌ All fields except photo are required.";
+      responseMsg.className = "error-box";
+      loader.style.display = "none";
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      responseMsg.textContent = "❌ Invalid phone number. Must be 10 digits.";
+      responseMsg.className = "error-box";
+      loader.style.display = "none";
+      return;
+    }
+
+    if (photo && !allowedFileTypes.includes(photo.type)) {
+      responseMsg.textContent = "❌ Invalid file type. Only jpg, jpeg, png, gif allowed.";
+      responseMsg.className = "error-box";
+      loader.style.display = "none";
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("phone", phone);
+    formData.append("location", location);
+    formData.append("description", description);
+    if (photo) formData.append("photo", photo);
+
+    try {
+      // ✅ Correct backend endpoint
+      const res = await fetch("http://localhost:5000/api/complaints", {
+        method: "POST",
+        body: formData,
+         credentials: "include", 
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        responseMsg.textContent = "❌ " + (data.error || "Something went wrong");
+        responseMsg.className = "error-box";
+      } else {
+        responseMsg.textContent = "✅ " + (data.message || "Complaint submitted successfully!");
+        responseMsg.className = "success-box";
+        complaintForm.reset();
+        photoPreview.style.display = "none";
+      }
+    } catch (err) {
+      responseMsg.textContent = "❌ Failed to submit complaint. Check backend.";
+      responseMsg.className = "error-box";
+      console.error(err);
+    } finally {
+      loader.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>

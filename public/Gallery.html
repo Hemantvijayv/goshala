@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - Goshala</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="site-header"></div>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <h2>📸 Our Memories</h2>
+    <p>Photos and videos from our events and activities at Shree Goshala.</p>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="photo">Photos</button>
+      <button class="filter-btn" data-filter="video">Videos</button>
+      <button class="filter-btn" data-filter="event">Events</button>
+    </div>
+
+    <!-- Gallery Items -->
+    <div class="gallery-grid">
+
+      <!-- Photos -->
+      <div class="gallery-item photo">
+        <img src="images/photo1.jpg" alt="Event 1">
+      </div>
+      <div class="gallery-item photo">
+        <img src="images/photo2.jpg" alt="Event 2">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo3.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo4.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo5.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo6.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo7.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo8.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo9.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo10.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo11.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo12.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo13.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo14.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo15.jpg" alt="Event 3">
+      </div>
+      <div class="gallery-item photo event">
+        <img src="images/photo16.jpg" alt="Event 3">
+      </div>
+
+      <!-- Videos -->
+      <div class="gallery-item video">
+        <div class="video-box">
+          <iframe src="images/video1.mp4" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="gallery-item video event">
+        <div class="video-box">
+          <video controls>
+            <source src="images/video2.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <div class="lightbox-content" id="lightbox-content"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div>
+      <h3>About Goshala</h3>
+      <p>
+        Shree Ram Narayan Goshala is dedicated to the welfare and protection of cows,
+        preserving Indian culture and values.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html" class="protected">Donate</a></li>
+        <li><a href="Gallery.html" class="protected">Gallery</a></li>
+        <li><a href="complaint.html" class="protected">Complaint</a></li>
+        <li><a href="events.html" class="protected">Events</a></li>
+        <li><a href="contact.html" class="protected">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3>Contact Us</h3>
+      <p>📍 Village MALPURA, District TONK</p>
+      <p>📞 +91 8003296944</p>
+      <p>✉️ HEMANTVIJAY82@GMAIL.COM</p>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shree Ram Narayan Goshala | All Rights Reserved</p>
+  </div>
+</footer>
+
+
+
+  <script src="header.js"></script>
+
+  <!-- Filtering + Lightbox Script -->
+  <script>
+    // ===== Filtering =====
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+
+        galleryItems.forEach(item => {
+          if (filter === "all" || item.classList.contains(filter)) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // ===== Lightbox =====
+    const lightbox = document.getElementById("lightbox");
+    const lightboxContent = document.getElementById("lightbox-content");
+    const closeBtn = document.querySelector(".lightbox .close");
+
+    document.querySelectorAll(".gallery-item img, .gallery-item video, .gallery-item iframe").forEach(el => {
+      el.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        if (el.tagName === "IMG") {
+          lightboxContent.innerHTML = `<img src="${el.src}" alt="Preview">`;
+        } else if (el.tagName === "VIDEO") {
+          lightboxContent.innerHTML = `<video src="${el.querySelector("source")?.src || el.src}" controls autoplay></video>`;
+        } else if (el.tagName === "IFRAME") {
+          lightboxContent.innerHTML = `<iframe src="${el.src}" frameborder="0" allowfullscreen></iframe>`;
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      lightbox.style.display = "none";
+      lightboxContent.innerHTML = "";
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.style.display = "none";
+        lightboxContent.innerHTML = "";
+      }
+    });
+  </script>
+</body>
+</html>

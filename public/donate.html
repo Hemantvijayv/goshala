@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Shree Goshala</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- Header with Logo -->
+  <!-- <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="Logo">
+      <h2>Shree Goshala</h2>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="donate.html" class="active">Donate</a>
+      <a href="complaint.html" class="protected">Complaint</a>
+      <a href="contact.html" class="protected">Contact</a>
+      <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+    </nav>
+  </header> -->
+
+  <!-- Donation Section -->
+  <section class="donation-section">
+    <h1 class="animate-slide">🙏 Make a Donation 🙏</h1>
+    <p class="animate-fade">Your support helps us serve and protect our sacred cows.</p>
+
+    <div class="donation-container">
+      
+      <!-- Money Donation -->
+      <div class="donation-card animate-fade">
+        <h2>💰 Donate Money</h2>
+
+        <label for="donorName">Your Name</label>
+        <input type="text" id="donorName" placeholder="Enter your full name" required>
+
+        <label for="donorAddress">Your Address</label>
+        <input type="text" id="donorAddress" placeholder="Enter your full address" required>
+
+        <label for="donationAmount">Enter Amount (₹)</label>
+        <input type="number" id="donationAmount" placeholder="Enter amount" required>
+
+        <label for="paymentMethod">Choose Payment Method</label>
+        <select id="paymentMethod" required>
+          <option value="">-- Select Payment Method --</option>
+          <option value="QR">QR Code (UPI)</option>
+          <option value="UPI">UPI ID</option>
+          <option value="Card">Credit/Debit Card</option>
+          <option value="NetBanking">Net Banking</option>
+          <option value="Cash">Cash (at Goshala)</option>
+        </select>
+
+        <!-- QR section -->
+        <div id="qrSection" style="display:none; margin-top:10px;">
+          <p>📷 Scan QR to Pay:</p>
+          <img src="images/qr.png" alt="QR Code" class="qr">
+        </div>
+
+        <button onclick="confirmDonation()">Donate Now</button>
+      </div>
+
+      <!-- Food Donation -->
+      <div class="donation-card animate-fade">
+        <h2>🌾 Donate Food</h2>
+        <label for="foodType">Type of Food</label>
+        <input type="text" id="foodType" placeholder="Eg: Grass, Grains, Vegetables" required>
+
+        <label for="foodQuantity">Quantity</label>
+        <input type="text" id="foodQuantity" placeholder="Eg: 50 Kg" required>
+
+        <label for="foodAddress">Delivery Address</label>
+        <input type="text" id="foodAddress" placeholder="Enter delivery address" required>
+
+        <button onclick="confirmFoodDonation()">Donate Food</button>
+      </div>
+
+      <!-- Adopt Cow -->
+      <div class="donation-card animate-fade">
+        <h2>🐄 Adopt a Cow</h2>
+        <label for="adopterName">Your Name</label>
+        <input type="text" id="adopterName" placeholder="Enter your name" required>
+
+        <label for="adopterAddress">Your Address</label>
+        <input type="text" id="adopterAddress" placeholder="Enter your address" required>
+
+        <label for="goshalaName">Choose Goshala</label>
+        <select id="goshalaName">
+          <option value="Shree Goshala - Main">Shree Goshala - Main</option>
+          <option value="Radha Krishna Goshala">Radha Krishna Goshala</option>
+          <option value="Gopal Goshala">Gopal Goshala</option>
+        </select>
+
+        <button onclick="confirmAdoption()">Adopt Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div>
+      <h3>About Goshala</h3>
+      <p>
+        Shree Ram Narayan Goshala is dedicated to the welfare and protection of cows,
+        preserving Indian culture and values.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html" class="protected">Donate</a></li>
+        <li><a href="Gallery.html" class="protected">Gallery</a></li>
+        <li><a href="complaint.html" class="protected">Complaint</a></li>
+        <li><a href="events.html" class="protected">Events</a></li>
+        <li><a href="contact.html" class="protected">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3>Contact Us</h3>
+      <p>📍 Village MALPURA, District TONK</p>
+      <p>📞 +91 8003296944</p>
+      <p>✉️ HEMANTVIJAY82@GMAIL.COM</p>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shree Ram Narayan Goshala | All Rights Reserved</p>
+  </div>
+</footer>
+
+   <script src="header.js"></script>
+<script>
+  // Show QR only if QR selected
+  document.getElementById("paymentMethod").addEventListener("change", function () {
+    document.getElementById("qrSection").style.display = this.value === "QR" ? "block" : "none";
+  });
+
+  // ================== MONEY DONATION ==================
+  async function confirmDonation() {
+    const name = document.getElementById("donorName").value.trim();
+    const address = document.getElementById("donorAddress").value.trim();
+    const amount = document.getElementById("donationAmount").value.trim();
+    const method = document.getElementById("paymentMethod").value;
+
+    if (!name || !address || !amount || !method) {
+      alert("⚠️ Please fill all donation details.");
+      return;
+    }
+
+    const donation = { type: "money", name, address, amount, method };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/donations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(donation),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert("❌ " + (data.error || "Failed to save donation."));
+      } else {
+        alert(`✅ Thank you ${name} for donating ₹${amount}\nPayment Method: ${method}`);
+        window.location.href = "index.html";
+      }
+    } catch (err) {
+      console.error(err);
+      alert("❌ Server error. Please try again later.");
+    }
+  }
+
+  // ================== FOOD DONATION ==================
+  async function confirmFoodDonation() {
+    const typeOfFood = document.getElementById("foodType").value.trim();
+    const quantity = document.getElementById("foodQuantity").value.trim();
+    const address = document.getElementById("foodAddress").value.trim();
+
+    if (!typeOfFood || !quantity || !address) {
+      alert("⚠️ Please fill all food donation details.");
+      return;
+    }
+
+    const donation = { type: "food", typeOfFood, quantity, address };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/donations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(donation),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert("❌ " + (data.error || "Failed to save food donation."));
+      } else {
+        alert(`✅ Thank you for donating ${quantity} of ${typeOfFood}\nDelivery Address: ${address}`);
+        window.location.href = "index.html";
+      }
+    } catch (err) {
+      console.error(err);
+      alert("❌ Server error. Please try again later.");
+    }
+  }
+
+  // ================== COW ADOPTION ==================
+  async function confirmAdoption() {
+    const name = document.getElementById("adopterName").value.trim();
+    const address = document.getElementById("adopterAddress").value.trim();
+    const goshala = document.getElementById("goshalaName").value;
+
+    if (!name || !address) {
+      alert("⚠️ Please fill all adoption details.");
+      return;
+    }
+
+    const donation = { type: "adoption", name, address, goshala };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/donations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(donation),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert("❌ " + (data.error || "Failed to save adoption."));
+      } else {
+        alert(`✅ Thank you ${name} for adopting a cow from ${goshala}\nYour Address: ${address}`);
+        window.location.href = "index.html";
+      }
+    } catch (err) {
+      console.error(err);
+      alert("❌ Server error. Please try again later.");
+    }
+  }
+</script>
+
+</body>
+</html>
